@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aarav Arijeet — Work Sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  :root {
+    --bg:       #080F1A;
+    --surface:  #0E1A2B;
+    --card:     #132030;
+    --border:   #1E3048;
+    --teal:     #0FBCAD;
+    --teal2:    #07E8D4;
+    --amber:    #F59E0B;
+    --text:     #D4E2F0;
+    --muted:    #6B8BA4;
+    --white:    #FFFFFF;
+    --mono:     'JetBrains Mono', monospace;
+    --sans:     'DM Sans', sans-serif;
+    --serif:    'Fraunces', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* ── GLOW BLOBS ── */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 600px; height: 600px; background: var(--teal); top: -200px; right: -200px; }
+  .blob-2 { width: 500px; height: 500px; background: #1A4FD6; bottom: 20%; left: -200px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(8,15,26,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px; color: var(--teal);
+    letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.04em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px; letter-spacing: 0.18em;
+    color: var(--teal); text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: ""; display: inline-block;
+    width: 32px; height: 1px; background: var(--teal);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 700; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--teal);
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--muted);
+    max-width: 560px; margin: 24px 0 48px;
+    line-height: 1.8;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 52px;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    border-radius: 2px;
+    background: rgba(15,188,173,0.06);
+  }
+  .hero-contact {
+    font-family: var(--mono);
+    font-size: 12px; color: var(--muted);
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .hero-contact span { color: var(--teal); }
+
+  /* ── SECTION ── */
+  .section {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 60px;
+    border-top: 1px solid var(--border);
+  }
+  .sec-label {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    font-family: var(--serif);
+    font-size: 36px; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .sec-desc {
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 48px;
+    font-size: 15px;
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex; gap: 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    font-family: var(--mono);
+    font-size: 12px; letter-spacing: 0.06em;
+    padding: 10px 22px;
+    background: none; border: none;
+    color: var(--muted); cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+  }
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── CODE CARD ── */
+  .code-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+  }
+  .code-header {
+    background: var(--surface);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .code-dots { display: flex; gap: 6px; }
+  .code-dots span {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--border);
+  }
+  .code-dots span:nth-child(1) { background: #FF5F57; }
+  .code-dots span:nth-child(2) { background: #FFBD2E; }
+  .code-dots span:nth-child(3) { background: #28C840; }
+  .code-filename {
+    font-family: var(--mono);
+    font-size: 11px; color: var(--muted);
+  }
+  .code-card pre {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background: var(--card) !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    padding: 24px !important;
+    overflow-x: auto;
+  }
+  .code-card pre code { background: none !important; }
+
+  /* description under code */
+  .code-desc {
+    padding: 20px 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    font-size: 14px; color: var(--muted);
+    line-height: 1.8;
+  }
+  .code-desc strong { color: var(--teal); }
+
+  /* ── CONTENT SAMPLE ── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .content-piece {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .content-piece-header {
+    padding: 14px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .content-piece-title {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--teal);
+  }
+  .content-piece-tag {
+    font-size: 10px; color: var(--muted);
+    background: var(--border); padding: 3px 9px;
+    border-radius: 20px; font-family: var(--mono);
+  }
+  .content-piece-body {
+    padding: 22px;
+    font-size: 14.5px; line-height: 1.9;
+    color: var(--text);
+  }
+  .content-piece-body em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px; color: var(--white);
+  }
+  .content-piece-body .note {
+    font-size: 12px; color: var(--muted);
+    font-family: var(--mono);
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── CSS PREVIEW ── */
+  .preview-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  }
+  .preview-left { background: var(--card); }
+  .preview-right {
+    background: #F1F5F9;
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px;
+    border-left: 1px solid var(--border);
+  }
+  /* rendered card */
+  .demo-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    width: 220px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .demo-card-img {
+    width: 100%; height: 120px;
+    background: linear-gradient(135deg,#0FBCAD,#1A4FD6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+  }
+  .demo-card-body { padding: 16px; }
+  .demo-card-label {
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #0FBCAD;
+    font-weight: 600; margin-bottom: 4px;
+  }
+  .demo-card-name {
+    font-size: 15px; font-weight: 700;
+    color: #0F172A; margin-bottom: 4px;
+  }
+  .demo-card-price {
+    font-size: 18px; font-weight: 700;
+    color: #0FBCAD;
+  }
+  .demo-card-btn {
+    display: block; width: 100%;
+    margin-top: 12px; padding: 8px;
+    background: #0F172A; color: white;
+    border: none; border-radius: 6px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.06em; cursor: pointer;
+    text-align: center;
+  }
+
+  /* ── EXPERIENCE STRIP ── */
+  .exp-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 26px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--teal);
+  }
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .exp-role {
+    font-size: 17px; font-weight: 600;
+    color: var(--white); margin-bottom: 6px;
+  }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px; color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .exp-points {
+    list-style: none; padding: 0;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .exp-points li {
+    font-size: 13.5px; color: var(--muted);
+    padding-left: 14px; position: relative;
+    line-height: 1.6;
+  }
+  .exp-points li::before {
+    content: "▸";
+    position: absolute; left: 0;
+    color: var(--teal); font-size: 11px; top: 3px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 48px 60px;
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-left .footer-name {
+    font-family: var(--serif);
+    font-size: 22px; color: var(--white);
+  }
+  .footer-left .footer-role {
+    font-size: 13px; color: var(--muted);
+    margin-top: 4px;
+  }
+  .footer-right {
+    display: flex; flex-direction: column; gap: 6px;
+    text-align: right;
+  }
+  .footer-right a {
+    font-family: var(--mono);
+    font-size: 12px; color: var(--teal);
+    text-decoration: none;
+  }
+  .footer-right span {
+    font-family: var(--mono);
+    font-size: 12px; color: var(--muted);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero, .section { padding-left: 24px; padding-right: 24px; }
+    .content-grid, .exp-grid, .preview-wrapper { grid-template-columns: 1fr; }
+    .preview-right { padding: 24px; border-left: none; border-top: 1px solid var(--border); }
+    .footer { padding: 40px 24px; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">aarav.arijeet</div>
+  <div class="nav-links">
+    <a href="#code-samples">Code</a>
+    <a href="#content-samples">Content</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Work Sample Portfolio</div>
+  <h1>Aarav<br/><em>Arijeet</em></h1>
+  <p class="hero-sub">Coding Content Designer who builds things with Python, HTML, CSS &amp; SQL — and makes them communicate with writing that converts.</p>
+  <div class="hero-badges">
+    <span class="badge">Python</span>
+    <span class="badge">HTML5</span>
+    <span class="badge">CSS3</span>
+    <span class="badge">SQL</span>
+    <span class="badge">AI Prompt Engineering</span>
+    <span class="badge">Content Design</span>
+    <span class="badge">Digital Marketing</span>
+  </div>
+  <div class="hero-contact">
+    <div><span>Email</span>&nbsp; aaravarijeet@gmail.com</div>
+    <div><span>Phone</span>&nbsp; +91 9304120407</div>
+    <div><span>Location</span>&nbsp; Patna, Bihar, India</div>
+  </div>
+</div>
+
+<!-- CODE SAMPLES -->
+<div class="section reveal" id="code-samples">
+  <div class="sec-label">01 / Code Samples</div>
+  <div class="sec-title">Language Proficiency</div>
+  <p class="sec-desc">Real, working code demonstrating practical skill across Python, SQL, and HTML/CSS — the tools I use to build, query, and design.</p>
+
+  <!-- TABS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab(event,'py')">Python</button>
+    <button class="tab-btn" onclick="showTab(event,'sql')">SQL</button>
+    <button class="tab-btn" onclick="showTab(event,'css')">HTML / CSS</button>
+  </div>
+
+  <!-- PYTHON TAB -->
+  <div class="tab-panel active" id="tab-py">
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <div class="code-filename">product_cleaner.py</div>
+        <div></div>
+      </div>
+      <pre><code class="language-python"># ─────────────────────────────────────────────────────────────────
+#  Product Catalogue Cleaner — Myntra-style batch metadata tool
+#  Author : Aarav Arijeet
+#  Purpose: Read a raw CSV of product data, clean titles & tags,
+#           flag missing descriptions, and export a clean output.
+# ─────────────────────────────────────────────────────────────────
+
+import csv
+import re
+import os
+from datetime import datetime
+
+INPUT_FILE  = "raw_catalogue.csv"
+OUTPUT_FILE = f"cleaned_{datetime.today().strftime('%Y%m%d')}.csv"
+REQUIRED_FIELDS = ["product_id", "title", "category", "price", "description"]
+
+
+def clean_title(title: str) -> str:
+    """Capitalize each word, strip extra spaces, remove special chars."""
+    title = re.sub(r"[^a-zA-Z0-9\s\-&]", "", title)
+    return " ".join(word.capitalize() for word in title.split())
+
+
+def clean_tags(tags: str) -> str:
+    """Normalize tag string: lowercase, comma-separated, deduplicated."""
+    tag_list = [t.strip().lower() for t in tags.split(",") if t.strip()]
+    return ", ".join(sorted(set(tag_list)))
+
+
+def flag_missing(row: dict) -> str:
+    """Return a string of missing field names, or 'OK'."""
+    missing = [f for f in REQUIRED_FIELDS if not row.get(f, "").strip()]
+    return ", ".join(missing) if missing else "OK"
+
+
+def process_catalogue(input_path: str, output_path: str):
+    cleaned_rows = []
+    skipped = 0
+
+    with open(input_path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            if not row.get("product_id"):      # skip rows with no ID
+                skipped += 1
+                continue
+
+            row["title"]       = clean_title(row.get("title", ""))
+            row["tags"]        = clean_tags(row.get("tags", ""))
+            row["price"]       = row.get("price", "0").replace("₹", "").strip()
+            row["status"]      = flag_missing(row)
+            row["cleaned_at"]  = datetime.now().isoformat(timespec="seconds")
+            cleaned_rows.append(row)
+
+    if cleaned_rows:
+        fieldnames = list(cleaned_rows[0].keys())
+        with open(output_path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(cleaned_rows)
+
+    ok_count = sum(1 for r in cleaned_rows if r["status"] == "OK")
+    print(f"✓ Processed : {len(cleaned_rows)} rows")
+    print(f"✓ Complete  : {ok_count}")
+    print(f"⚠ Flagged   : {len(cleaned_rows) - ok_count}")
+    print(f"✗ Skipped   : {skipped}")
+    print(f"→ Output    : {output_path}")
+
+
+if __name__ == "__main__":
+    if not os.path.exists(INPUT_FILE):
+        print(f"Error: '{INPUT_FILE}' not found.")
+    else:
+        process_catalogue(INPUT_FILE, OUTPUT_FILE)</code></pre>
+      <div class="code-desc">
+        <strong>What this does:</strong> Reads a raw product CSV, cleans titles (capitalised, no special chars), normalises tag strings, flags rows with missing required fields, and exports a date-stamped clean file. Built for a Myntra-style catalogue pipeline — <strong>practical, reusable, and documented</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- SQL TAB -->
+  <div class="tab-panel" id="tab-sql">
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <div class="code-filename">ecommerce_insights.sql</div>
+        <div></div>
+      </div>
+      <pre><code class="language-sql">-- ─────────────────────────────────────────────────────────────────
+--  E-Commerce Business Intelligence Queries
+--  Author  : Aarav Arijeet
+--  Database: orders, products, customers, order_items
+-- ─────────────────────────────────────────────────────────────────
+
+
+-- 1. Monthly Revenue Trend (last 12 months)
+SELECT
+    DATE_FORMAT(o.order_date, '%Y-%m')     AS month,
+    COUNT(DISTINCT o.order_id)             AS total_orders,
+    SUM(oi.qty * oi.unit_price)            AS gross_revenue,
+    ROUND(AVG(oi.qty * oi.unit_price), 2)  AS avg_order_value
+FROM orders o
+JOIN order_items oi ON o.order_id = oi.order_id
+WHERE o.order_date >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
+  AND o.status = 'COMPLETED'
+GROUP BY month
+ORDER BY month DESC;
+
+
+-- 2. Top 10 Best-Selling Products by Units Sold
+SELECT
+    p.product_id,
+    p.title,
+    p.category,
+    SUM(oi.qty)                            AS units_sold,
+    SUM(oi.qty * oi.unit_price)            AS total_revenue,
+    RANK() OVER (ORDER BY SUM(oi.qty) DESC) AS sales_rank
+FROM products p
+JOIN order_items oi ON p.product_id = oi.product_id
+JOIN orders o       ON oi.order_id  = o.order_id
+WHERE o.status = 'COMPLETED'
+GROUP BY p.product_id, p.title, p.category
+ORDER BY units_sold DESC
+LIMIT 10;
+
+
+-- 3. Customer Repeat Purchase Rate
+SELECT
+    c.customer_id,
+    c.name,
+    COUNT(DISTINCT o.order_id)             AS total_orders,
+    MIN(o.order_date)                      AS first_purchase,
+    MAX(o.order_date)                      AS last_purchase,
+    CASE
+        WHEN COUNT(DISTINCT o.order_id) > 1 THEN 'Repeat Buyer'
+        ELSE 'One-Time Buyer'
+    END                                    AS buyer_type
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+WHERE o.status = 'COMPLETED'
+GROUP BY c.customer_id, c.name
+ORDER BY total_orders DESC;
+
+
+-- 4. Categories with Low Stock Alert (inventory < 20)
+SELECT
+    p.category,
+    COUNT(p.product_id)                    AS products_low_stock,
+    AVG(p.stock)                           AS avg_stock_level,
+    GROUP_CONCAT(p.title ORDER BY p.stock SEPARATOR ' | ') AS items
+FROM products p
+WHERE p.stock < 20
+GROUP BY p.category
+HAVING COUNT(p.product_id) > 0
+ORDER BY products_low_stock DESC;</code></pre>
+      <div class="code-desc">
+        <strong>What this covers:</strong> Four production-ready queries — revenue trends with date grouping, top-seller ranking using <strong>window functions</strong>, customer segmentation with <strong>CASE logic</strong>, and a low-stock alert using <strong>GROUP_CONCAT</strong>. Demonstrates JOIN mastery, aggregations, and real BI thinking.
+      </div>
+    </div>
+  </div>
+
+  <!-- CSS TAB -->
+  <div class="tab-panel" id="tab-css">
+    <div class="preview-wrapper">
+      <div class="preview-left">
+        <div class="code-header" style="background:var(--surface);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-filename">product-card.html</div>
+          <div></div>
+        </div>
+        <pre style="background:var(--card);margin:0;padding:22px;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#ABB2BF;overflow-x:auto;"><code class="language-html">&lt;!-- Product Card Component --&gt;
+&lt;div class="card"&gt;
+  &lt;div class="card-media"&gt;
+    &lt;span class="card-badge"&gt;New&lt;/span&gt;
+    👗
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;p class="card-brand"&gt;Myntra Studio&lt;/p&gt;
+    &lt;h3 class="card-name"&gt;
+      Floral Wrap Dress
+    &lt;/h3&gt;
+    &lt;p class="card-price"&gt;₹1,299&lt;/p&gt;
+    &lt;button class="card-btn"&gt;
+      ADD TO BAG
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.card {
+  width: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px
+    rgba(0,0,0,.15);
+  font-family: 'DM Sans',sans-serif;
+  background: white;
+}
+.card-media {
+  height: 120px;
+  background: linear-gradient(
+    135deg, #0FBCAD, #1A4FD6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  position: relative;
+}
+.card-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: #F59E0B;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: .06em;
+}
+.card-body { padding: 16px; }
+.card-brand {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #0FBCAD;
+  font-weight: 600;
+}
+.card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 4px 0;
+}
+.card-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0FBCAD;
+}
+.card-btn {
+  display:block; width:100%;
+  margin-top:12px; padding:9px;
+  background:#0F172A; color:white;
+  border:none; border-radius:6px;
+  font-size:12px; font-weight:700;
+  letter-spacing:.08em; cursor:pointer;
+}
+&lt;/style&gt;</code></pre>
+      </div>
+      <div class="preview-right">
+        <div>
+          <div style="text-align:center;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8;margin-bottom:16px;">Live Preview ↓</div>
+          <div class="demo-card">
+            <div class="demo-card-img">
+              <span style="position:absolute;top:10px;left:10px;background:#F59E0B;color:white;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.06em;font-family:'DM Sans',sans-serif;">New</span>
+              👗
+            </div>
+            <div class="demo-card-body">
+              <div class="demo-card-label">Myntra Studio</div>
+              <div class="demo-card-name">Floral Wrap Dress</div>
+              <div class="demo-card-price">₹1,299</div>
+              <button class="demo-card-btn">ADD TO BAG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="code-desc" style="border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;">
+      <strong>What this shows:</strong> A fully styled product card component with a media block, badge, brand label, price, and CTA button — built with clean, semantic HTML and custom CSS using flexbox, gradients, and hover-ready structure. Designed for an e-commerce context.
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT SAMPLES -->
+<div class="section reveal" id="content-samples">
+  <div class="sec-label">02 / Content Samples</div>
+  <div class="sec-title">Content Design Work</div>
+  <p class="sec-desc">Advertising copy, scripts, and content pieces — showing how I blend creativity with strategy to write content that converts.</p>
+
+  <div class="content-grid">
+    <div class="content-piece">
+      <div class="content-piece-header">
+        <span class="content-piece-title">Instagram Ad Script</span>
+        <span class="content-piece-tag">Fashion / Myntra-style</span>
+      </div>
+      <div class="content-piece-body">
+        <em>"Your wardrobe called. It said it's bored."</em><br/><br/>
+        This season, stop dressing for other people — dress for the version of you that walks into a room and owns it.<br/><br/>
+        New arrivals. Every style. One tap away.<br/><br/>
+        <strong style="color:#0FBCAD;">Shop the New Collection →</strong>
+        <div class="note">// Hook → Identity trigger → Low-friction CTA. Designed for 6-second attention retention.</div>
+      </div>
+    </div>
+
+    <div class="content-piece">
+      <div class="content-piece-header">
+        <span class="content-piece-title">YouTube Pre-Roll Script</span>
+        <span class="content-piece-tag">Tech / 15-sec non-skip</span>
+      </div>
+      <div class="content-piece-body">
+        <em>[0:00–0:03]</em> <span style="color:var(--muted);">VISUAL: screen filled with messy code</span><br/>
+        <strong>"Still copying code you don't understand?"</strong><br/><br/>
+        <em>[0:04–0:09]</em> <span style="color:var(--muted);">CUT TO: clean dashboard, confident user</span><br/>
+        "TCS Digital Academy trains you to build — not just copy."<br/><br/>
+        <em>[0:10–0:15]</em> <span style="color:var(--muted);">LOGO + CTA</span><br/>
+        <strong style="color:#0FBCAD;">Apply now. Learn that actually sticks.</strong>
+        <div class="note">// Pattern interrupt → Pain point → Solution → CTA in 15s. Skippable at 5s — hook placed in first 3.</div>
+      </div>
+    </div>
+
+    <div class="content-piece">
+      <div class="content-piece-header">
+        <span class="content-piece-title">Product Description</span>
+        <span class="content-piece-tag">E-Commerce Copy</span>
+      </div>
+      <div class="content-piece-body">
+        <strong style="color:var(--white);">Floral Wrap Dress — Myntra Studio</strong><br/><br/>
+        Effortlessly feminine, endlessly versatile. The Floral Wrap Dress is designed for the woman who moves between brunch, boardroom, and evening plans — without changing a thing.<br/><br/>
+        Crafted in breathable cotton-modal blend with a figure-flattering wrap silhouette, adjustable tie, and a print that makes you the best-dressed person in any room.<br/><br/>
+        <span style="color:var(--muted);">Sizes XS–3XL &nbsp;|&nbsp; Machine washable &nbsp;|&nbsp; Available in 6 prints</span>
+        <div class="note">// Feature → feeling → social proof → specs. Conversion-focused structure.</div>
+      </div>
+    </div>
+
+    <div class="content-piece">
+      <div class="content-piece-header">
+        <span class="content-piece-title">AI Prompt — Business Use</span>
+        <span class="content-piece-tag">Prompt Engineering</span>
+      </div>
+      <div class="content-piece-body" style="font-family:var(--mono);font-size:13px;line-height:1.85;color:#ABB2BF;">
+        <span style="color:#0FBCAD;">SYSTEM:</span> You are a senior proposal writer at a B2B consulting firm. Write in a direct, confident tone. No filler phrases.<br/><br/>
+        <span style="color:#0FBCAD;">USER:</span> Draft a one-page hypothesis proposal for a retail client struggling with 34% cart abandonment. Include: root cause theory, 3 proposed interventions, and one KPI per intervention.<br/><br/>
+        <span style="color:#0FBCAD;">CONSTRAINTS:</span> Max 300 words. Use headers. Lead with insight, not pleasantries.
+        <div class="note" style="font-family:var(--sans);">// Role + tone control → clear task + structure → constraints. Produces professional output on first attempt.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section reveal" id="experience">
+  <div class="sec-label">03 / Experience</div>
+  <div class="sec-title">Job Simulations</div>
+  <p class="sec-desc">Industry-verified simulations from leading companies — real tasks, real skills, real output.</p>
+
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-company">TCS × Forage</div>
+      <div class="exp-role">Software & Web Development Simulation</div>
+      <div class="exp-date">2026 &nbsp;·&nbsp; Certificate Verified</div>
+      <ul class="exp-points">
+        <li>Built Python automation scripts for data processing pipelines</li>
+        <li>Wrote optimised SQL queries (JOINs, aggregations, window functions)</li>
+        <li>Developed HTML/CSS internal portal mockup to enterprise standards</li>
+        <li>Produced technical documentation for non-technical stakeholders</li>
+        <li>Practiced Agile task breakdown and iterative feedback cycles</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-company">Myntra × Forage</div>
+      <div class="exp-role">Frontend Content Design Simulation</div>
+      <div class="exp-date">2026 &nbsp;·&nbsp; Certificate Verified</div>
+      <ul class="exp-points">
+        <li>Designed responsive product listing pages in HTML5 + CSS3</li>
+        <li>Created reusable CSS component systems aligned to brand guidelines</li>
+        <li>Wrote product descriptions, CTAs, and landing page copy</li>
+        <li>Used SQL to analyse catalogue data and generate content reports</li>
+        <li>Built Python batch script to clean 1,000+ product metadata entries</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-company">Vista × Forage</div>
+      <div class="exp-role">AI in Action Job Simulation</div>
+      <div class="exp-date">June 2026 &nbsp;·&nbsp; Code: yqvQxtfCED4rQof8u</div>
+      <ul class="exp-points">
+        <li>Built fluency in prompt & contextual engineering</li>
+        <li>Applied prompt skills to automate a professional workflow end-to-end</li>
+        <li>Explored AI use cases in marketing, operations, and content generation</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-company">EAB × Forage</div>
+      <div class="exp-role">GenAI for Proposal Generation</div>
+      <div class="exp-date">June 2026 &nbsp;·&nbsp; Code: 8cqE2XfW2HExZZy8G</div>
+      <ul class="exp-points">
+        <li>Drafted pre-visit hypothesis proposals using Generative AI tools</li>
+        <li>Refined proposals through discovery feedback and iteration cycles</li>
+        <li>Produced stakeholder-focused writing blending data with persuasion</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer" id="contact">
+  <div class="footer-left">
+    <div class="footer-name">Aarav Arijeet</div>
+    <div class="footer-role">Coding Content Designer &nbsp;·&nbsp; Patna, Bihar</div>
+  </div>
+  <div class="footer-right">
+    <a href="mailto:aaravarijeet@gmail.com">aaravarijeet@gmail.com</a>
+    <span>+91 9304120407</span>
+    <span style="color:var(--border);">Work Sample — June 2026</span>
+  </div>
+</div>
+
+<script>
+  // Init highlight.js
+  hljs.highlightAll();
+
+  // Tab switching
+  function showTab(e, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    e.currentTarget.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+    hljs.highlightAll();
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
